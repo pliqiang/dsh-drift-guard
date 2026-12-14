@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Drift guard",
-    "description": "Appends a self-check prompt to the model request once a long task runs for a while, pulling a drifting model back to its goal. Text and throttling are editable on its settings page."
+    "description": "Appends a self-check prompt to the model request once a long task runs for a while, pulling a drifting model back to its goal. Text and throttling are editable on its settings page.",
+    "detail": "docs/DETAIL.md"
   }
 }

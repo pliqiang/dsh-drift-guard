@@ -20,6 +20,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
+    "docs",
     "state.example.json",
     "README.md"
   ],
