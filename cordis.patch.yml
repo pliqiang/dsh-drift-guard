@@ -1,0 +1,30 @@
+# dsh-drift-guard — bundle patch
+#
+# Host-only 注入 + 一个设置页（Client 半边由 package.json 的 dsh.client 声明）。
+#
+# 这里只放**默认值**：设置页保存过以后，以插件自己的状态文件为准
+# （<DSH_HOME>/storages/dsh-drift-guard/state.json），改文案不需要重装插件。
+#
+#   enabled        总开关
+#   mode           注入时机
+#                    mid-turn  工具返回后插入，模型在同一轮继续干活（默认，推荐）
+#                    pre-step  每步模型请求前插入，容易让模型答完就收尾
+#   intervalMs     距上次注入满这么久就再插一条；0 = 关闭时间触发
+#   stepsBetween   距上次注入满这么多步就再插一条；0 = 关闭步数触发
+#   minStep        最早在第几步允许注入（不打断刚提出的问题）
+#   maxPerTurn     单个 turn 内最多注入几次
+#   includeElapsed 正文后是否附「本轮第几步、已进行多久」
+#   text           自检正文（默认：先输出一行可见汇总结论 → 目标/plan →
+#                  进度对应哪部分 → 是否符合要求（有计划文档时读对应步骤、
+#                  检查是否违反步骤要求）→ 还差什么 → 是否完成）
+- insert:
+    - id: drift-guard
+      name: dsh-drift-guard
+      config:
+        enabled: true
+        mode: mid-turn
+        intervalMs: 180000
+        stepsBetween: 0
+        minStep: 2
+        maxPerTurn: 4
+        includeElapsed: true

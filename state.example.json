@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "enabled": true,
+  "mode": "mid-turn",
+  "intervalMs": 180000,
+  "stepsBetween": 0,
+  "minStep": 5,
+  "maxPerTurn": 6,
+  "includeElapsed": true,
+  "text": "【自动自检 · 不是新指令，也不要当作对用户的回复】\n先输出一行可见汇总结论，再继续调用工具（不要只写在思考里）：\n目标/plan → 进度对应哪部分 → 是否符合要求（有计划文档时先读对应步骤，检查是否违反步骤要求）→ 还差什么 → 是否完成。\n不符合要求时先纠正，不要结束本轮。"
+}
